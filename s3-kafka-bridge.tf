@@ -11,7 +11,6 @@ locals {
     component-type     = "s3-kafka-bridge"
     environment        = var.environment
     managed-by         = "terraform"
-    team               = var.team_name
   }
 
   s3_kafka_bridge_name = "leanspace-${var.environment}-s3-kafka-bridge"
