@@ -51,7 +51,7 @@ variable "resource_prefix" {
 variable "team_name" {
   description = "Team name tag applied to component resources"
   type        = string
-  default     = "silver"
+  default     = "devops"
 }
 
 variable "component_category" {
