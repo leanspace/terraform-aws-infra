@@ -48,6 +48,12 @@ variable "resource_prefix" {
 # component's own variables.tf)
 ########################################
 
+variable "team_name" {
+  description = "Team name tag applied to component resources"
+  type        = string
+  default     = "devops"
+}
+
 variable "component_category" {
   description = "The category of the component being deployed"
   type        = string

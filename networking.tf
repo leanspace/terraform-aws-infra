@@ -9,7 +9,7 @@ locals {
     component-type     = "networking"
     environment        = var.environment
     managed-by         = "terraform"
-    team               = "devops"
+    team               = var.team_name
   }
   public_subnet_tags = {
     "kubernetes.io/role/elb"                                                      = "1"

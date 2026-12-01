@@ -29,7 +29,7 @@ locals {
     component-type     = "opensearch-cluster"
     environment        = var.environment
     managed-by         = "terraform"
-    team               = "devops"
+    team               = var.team_name
   }
 }
 
