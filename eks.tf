@@ -4,6 +4,7 @@ locals {
     component-type     = "kubernetes-cluster"
     environment        = var.environment
     managed-by         = "terraform"
+    team               = "devops"
   }
 
   cluster_name = "${var.resource_prefix}-${var.environment}-eks-cluster"

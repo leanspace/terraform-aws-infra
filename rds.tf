@@ -4,6 +4,7 @@ locals {
     component-type     = "database-cluster"
     environment        = var.environment
     managed-by         = "terraform"
+    team               = "devops"
   }
 
   # platform-infra-modules//aws/database defaults both parameter group family
