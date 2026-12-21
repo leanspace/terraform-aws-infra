@@ -117,7 +117,7 @@ variable "alternative_names" {
 variable "aurora_engine_version" {
   description = "Aurora PostgreSQL engine version"
   type        = string
-  default     = "14.13"
+  default     = "18.6"
 }
 
 variable "aurora_instances" {
@@ -127,9 +127,9 @@ variable "aurora_instances" {
     1 = {
       instance_class               = "db.t3.medium"
       publicly_accessible          = false
-      db_parameter_group_name      = "default.aurora-postgresql14"
+      db_parameter_group_name      = "default.aurora-postgresql18"
       ca_cert_identifier           = "rds-ca-ecc384-g1"
-      auto_minor_version_upgrade   = false
+      auto_minor_version_upgrade   = true
       performance_insights_enabled = true
     }
   }
