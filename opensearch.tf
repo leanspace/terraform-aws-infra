@@ -84,13 +84,13 @@ module "vault_export_opensearch" {
 
   create_secrets = var.enable_vault_export ? [
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/opensearch_arn"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/opensearch_arn"
       data  = { value = module.opensearch[0].arn }
     },
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/opensearch_endpoint"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/opensearch_endpoint"
       data  = { value = module.opensearch[0].endpoint }
     }
   ] : []

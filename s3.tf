@@ -91,8 +91,8 @@ module "vault_export_s3" {
 
   create_secrets = var.enable_vault_export ? [
     for k, m in module.bucket : {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/s3_${k}_arn"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/s3_${k}_arn"
       data  = { value = m.arn }
     }
   ] : []

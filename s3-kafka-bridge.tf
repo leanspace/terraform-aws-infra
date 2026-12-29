@@ -155,15 +155,15 @@ module "vault_export_s3_kafka_bridge" {
   create_secrets = var.enable_vault_export && length(var.s3_kafka_bridges) > 0 ? concat(
     [
       {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/s3_kafka_bridge_role_arn"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/s3_kafka_bridge_role_arn"
         data  = { value = module.s3_kafka_bridge_irsa_role[0].role_arn }
       }
     ],
     [
       for k, url in local.s3_kafka_bridge_queue_urls : {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/s3_kafka_bridge_${k}_queue_url"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/s3_kafka_bridge_${k}_queue_url"
         data  = { value = url }
       }
     ]

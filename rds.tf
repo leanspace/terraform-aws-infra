@@ -123,23 +123,23 @@ module "vault_export_database" {
 
   create_secrets = var.enable_vault_export ? [
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/database_cluster_arn"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/database_cluster_arn"
       data  = { value = module.postgres[0].cluster_arn }
     },
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/database_kms_key_arn"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/database_kms_key_arn"
       data  = { value = module.db_kms_key[0].key_arn }
     },
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/database_cluster_endpoint"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/database_cluster_endpoint"
       data  = { value = module.postgres[0].cluster_endpoint }
     },
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/database_password"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/database_password"
       data  = { value = jsondecode(data.aws_secretsmanager_secret_version.db_master_password[0].secret_string).password }
     }
   ] : []
