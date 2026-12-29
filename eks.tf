@@ -530,45 +530,45 @@ locals {
   eks_vault_exports = concat(
     [
       {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/eks_cluster_arn"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/eks_cluster_arn"
         data  = { value = module.eks_cluster.cluster_arn }
       },
       {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/eks_alb_controller_role_arn"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/eks_alb_controller_role_arn"
         data  = { value = aws_iam_role.alb_controller.arn }
       },
       {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/eks_cluster_autoscaler_role_arn"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/eks_cluster_autoscaler_role_arn"
         data  = { value = module.cluster_autoscaler_irsa_role.role_arn }
       },
       {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/eks_asg_name"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/eks_asg_name"
         data  = { value = module.eks_managed_node_group["system"].node_group_autoscaling_group_names[0] }
       },
       {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/eks_asg_min_size"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/eks_asg_min_size"
         data  = { value = tostring(var.node_groups["system"].minimum_node_count) }
       },
       {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/eks_asg_max_size"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/eks_asg_max_size"
         data  = { value = tostring(var.node_groups["system"].maximum_node_count) }
       },
     ],
     length(module.services_s3_irsa_role) > 0 ? [
       {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/eks_services_s3_irsa_role_arn"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/eks_services_s3_irsa_role_arn"
         data  = { value = module.services_s3_irsa_role[0].role_arn }
       },
       {
-        mount = "leanspace"
-        path  = "${var.profile}/${var.environment}/object_store_url"
+        mount = "infrastructure"
+        path  = "${local.vault_export_prefix}/object_store_url"
         data  = { value = "https://s3.${data.aws_region.current.name}.amazonaws.com" }
       }
     ] : []

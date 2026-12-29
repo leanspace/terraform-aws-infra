@@ -22,8 +22,8 @@ module "vault_export_acm" {
 
   create_secrets = var.enable_vault_export ? [
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/acm_certificate_arn"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/acm_certificate_arn"
       data  = { value = module.agnostk_certificate[0].certificate_arn }
     }
   ] : []

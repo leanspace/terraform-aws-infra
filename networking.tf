@@ -149,28 +149,28 @@ module "vault_export_networking" {
 
   create_secrets = var.enable_vault_export ? [
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/networking_vpc_arn"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/networking_vpc_arn"
       data  = { value = module.vpc[0].vpc_arn }
     },
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/networking_igw_arn"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/networking_igw_arn"
       data  = { value = module.vpc[0].igw_arn }
     },
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/networking_flow_log_destination_arn"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/networking_flow_log_destination_arn"
       data  = { value = module.vpc_flow_logs[0].s3_bucket_arn }
     },
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/networking_public_subnet_arns"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/networking_public_subnet_arns"
       data  = { value = jsonencode(module.vpc[0].public_subnet_arns) }
     },
     {
-      mount = "leanspace"
-      path  = "${var.profile}/${var.environment}/networking_private_subnet_arns"
+      mount = "infrastructure"
+      path  = "${local.vault_export_prefix}/networking_private_subnet_arns"
       data  = { value = jsonencode(module.vpc[0].private_subnet_arns) }
     }
   ] : []

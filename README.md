@@ -24,9 +24,28 @@ terraform init \
 terraform apply \
   -var="environment=<environment_name>" \
   -var="profile=leanspace-aws" \
+  -var="vault_customer=<customer>" \
   -var="aws_region=eu-central-1" \
   -var-file="environment-tfvars/<environment_name>.tfvars"
 ```
+
+## Vault exports
+
+When `enable_vault_export` is true (the default), supply `vault_customer` explicitly.
+Exports use the existing KV v2 mount `infrastructure` and the logical path
+`<customer>/<provider>/<environment>/<parameter>`; `vault_provider` defaults to `aws`
+and can be overridden. These segments are independent of `profile`; customer, provider,
+and environment must each start with a lowercase letter or digit and contain only
+lowercase letters, digits, or hyphens.
+With exports disabled, `vault_customer` can be omitted. The mount and Vault access
+policies must already exist; this root does not provision them.
+
+**Migration:** Existing managed exports formerly used `leanspace/<profile>/<environment>/<parameter>`.
+Changing mount/path can cause replacement or deletion of old managed secrets. Inventory
+consumers, policies and state ownership, arrange a separately approved cutover that
+preserves old paths until the new paths are verified, and review a plan before applying.
+This configuration does not copy data or migrate state. Terraform state can contain
+secret values and must be protected. No migration or apply is performed by this change.
 
 ## Disabling a component
 
@@ -223,6 +242,8 @@ s3_buckets = {
 | <a name="input_tags"></a> [tags](#input\_tags) | A map of tags to add to all resources | `map(string)` | `{}` | no |
 | <a name="input_team_name"></a> [team\_name](#input\_team\_name) | Team name tag applied to component resources | `string` | `"devops"` | no |
 | <a name="input_tfstate_path"></a> [tfstate\_path](#input\_tfstate\_path) | Path to the local backend terraform state file (local-backend only) | `string` | `"null"` | no |
+| <a name="input_vault_customer"></a> [vault\_customer](#input\_vault\_customer) | Customer path segment for Vault exports; required when exports are enabled. | `string` | `""` | no |
+| <a name="input_vault_provider"></a> [vault\_provider](#input\_vault\_provider) | Provider path segment for Vault exports, independent of profile. | `string` | `"aws"` | no |
 | <a name="input_via_service"></a> [via\_service](#input\_via\_service) | AWS service that is using the KMS key (e.g., 'rds') | `string` | `"rds"` | no |
 | <a name="input_vpc_cni_addon_version"></a> [vpc\_cni\_addon\_version](#input\_vpc\_cni\_addon\_version) | VPC CNI addon version | `string` | n/a | yes |
 | <a name="input_vpc_id"></a> [vpc\_id](#input\_vpc\_id) | Existing VPC ID to deploy the EKS cluster into. When set, the networking module's VPC is not used. | `string` | `""` | no |

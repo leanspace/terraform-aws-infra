@@ -20,6 +20,20 @@ variable "enable_vault_export" {
   default     = true
 }
 
+variable "vault_customer" {
+  description = "Customer path segment for Vault exports; required when exports are enabled."
+  type        = string
+  default     = ""
+  nullable    = false
+}
+
+variable "vault_provider" {
+  description = "Provider path segment for Vault exports, independent of profile."
+  type        = string
+  default     = "aws"
+  nullable    = false
+}
+
 variable "tfstate_path" {
   description = "Path to the local backend terraform state file (local-backend only)"
   type        = string
@@ -258,6 +272,11 @@ variable "s3_kafka_bridges" {
     filter_suffix = optional(string)
   }))
   default = {}
+
+  validation {
+    condition     = alltrue([for k in keys(var.s3_kafka_bridges) : length(k) > 0 && !strcontains(k, "/")])
+    error_message = "s3_kafka_bridges keys must be non-empty and must not contain '/'."
+  }
 }
 
 variable "s3_kafka_bridge_queues_exist" {
@@ -477,4 +496,9 @@ variable "s3_buckets" {
     tags               = optional(map(string), {})
   }))
   default = {}
+
+  validation {
+    condition     = alltrue([for k in keys(var.s3_buckets) : length(k) > 0 && !strcontains(k, "/")])
+    error_message = "s3_buckets keys must be non-empty and must not contain '/'."
+  }
 }
